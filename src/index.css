@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 216 85% 54%;
+    --accent: 343 85% 54%;
+    --background: 220 20% 98%;
+    --surface: 0 0% 100%;
+    --text-primary: 220 20% 15%;
+    --text-secondary: 220 20% 40%;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --surface: 220 25% 12%;
+    --text-primary: 220 20% 95%;
+    --text-secondary: 220 20% 70%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: hsl(var(--text-primary));
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply border border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-dark-surface border border-slate-700 rounded-xl p-6 shadow-card;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 p-[1px];
+    z-index: -1;
+  }
+
+  .gradient-border > * {
+    @apply bg-dark-surface rounded-xl;
+  }
+}
